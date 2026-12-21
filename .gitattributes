@@ -1,0 +1,3 @@
+# files that must never be converted by git (line endings)
+*.pdf binary
+*.RData binary

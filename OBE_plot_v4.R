@@ -1,3 +1,10 @@
+############################################################################
+# OBE_plot_v4.R
+#
+# POsetDR.plot: plot of the maps returned by OptimalBidimensionalEmbedding and
+# BidimentionalPosetRepresentation (R package poseticDataAnalysis).
+# This file is sourced by Digital_Divide_Italy.R.
+############################################################################
 library(viridis)
 POsetDR.plot<-function(result, #output of DimensionalityReduction
                        N, #number of statistical units
@@ -161,21 +168,4 @@ POsetDR.plot<-function(result, #output of DimensionalityReduction
     }
   }
   points(xcoord, ycoord, pch=points_pch, cex=points_cex, col=points_col)
-}
-
-profiles_freq_dist_weighted<-function(matrix, weights){
-  #matrix è il dataframe che contiene la distribuzione di unità dei profili
-  #osservati
-  #weights è il vettore dei pesi di campionamento
-  k<-ncol(matrix)
-  #vettore dei profili decimalizzati
-  dec_profiles<-as.matrix(matrix)%*%(2^((k:1)-1))
-  observed_profiles_list<-sort(unique(dec_profiles))
-  freq<-freq_W<-vector(length=length(observed_profiles_list))
-  for(i in 1:length(observed_profiles_list)){
-    freq_W[i]<-sum(weights*(dec_profiles==observed_profiles_list[i]))
-    freq[i]<-sum(dec_profiles==observed_profiles_list[i])
-  }
-  obs_Profiles<-t(sapply(observed_profiles_list ,function(x){ as.integer(intToBits(x))})[k:1,])
-  return(list(obs_Profiles,freq,freq_W))
 }

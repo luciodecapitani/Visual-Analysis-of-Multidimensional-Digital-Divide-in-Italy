@@ -1,0 +1,10 @@
+# Istat microdata: not to be distributed with this repository
+Multiscopo-2023.txt
+*_workspace.RData
+
+# R and RStudio
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
